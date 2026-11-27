@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galería responsive de imágenes de referencia para artistas en RefArt.">
+  <meta property="og:title" content="RefArt · Galería de referencias">
+  <meta property="og:description" content="Galería de imágenes de poses, animales y paisajes para practicar dibujo.">
+  <meta property="og:type" content="website">
+  <title>RefArt · Galería de referencias</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "name": "Galería de referencias de RefArt",
+    "description": "Galería de imágenes para estudiar poses, animales y paisajes.",
+    "author": {
+      "@type": "Person",
+      "name": "Pablo Martín Florines"
+    },
+    "image": [
+      "../img/animales-poses.png",
+      "../img/paisaje.jpg",
+      "../img/city.avif"
+    ],
+    "license": "Material aportado para el proyecto; comprobar la licencia antes de publicar en internet."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+  <div class="brand-strip">
+    <div class="site-name"><a href="../index.html">RefArt</a></div>
+  </div>
+  <header class="top-header">
+    <div class="header-layout">
+      <nav class="top-navigation" aria-label="Menú principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#poses">Poses</a>
+        <a href="../index.html#referencias">Anatomía</a>
+        <a href="../index.html#paisajes">Paisajes</a>
+        <a href="../index.html#autor">Quién soy</a>
+        <a href="../index.html#mejorar">Mejorar</a>
+        <a href="../index.html#practica">Reto diario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-panel" id="contenido-principal">
+    <section class="intro-section" aria-labelledby="galeria-title">
+      <p class="small-label">PRÁCTICA 3.2</p>
+      <h1 id="galeria-title">Galería multimedia responsive</h1>
+      <p>
+        Las imágenes se adaptan al tamaño de la pantalla mediante
+        <code>picture</code>. Cada una tiene una descripción alternativa.
+      </p>
+    </section>
+
+    <section class="gallery-grid" aria-label="Galería de referencias">
+      <article class="gallery-card">
+        <h2>Animales en poses</h2>
+        <picture>
+          <source media="(min-width: 1200px)" srcset="../assets/images/animales-poses-1920w.png">
+          <source media="(min-width: 768px)" srcset="../assets/images/animales-poses-768w.png">
+          <img src="../assets/images/animales-poses-480w.png"
+               alt="Estudios dibujados de animales en diferentes poses">
+        </picture>
+        <p>Referencia para practicar movimiento, silueta y equilibrio.</p>
+      </article>
+
+      <article class="gallery-card">
+        <h2>Paisaje natural</h2>
+        <picture>
+          <source media="(min-width: 1200px)" srcset="../assets/images/paisaje-1920w.jpg">
+          <source media="(min-width: 768px)" srcset="../assets/images/paisaje-768w.jpg">
+          <img src="../assets/images/paisaje-480w.jpg"
+               alt="Paisaje natural con árboles, montañas y un coche">
+        </picture>
+        <p>Referencia para estudiar luz, profundidad y composición.</p>
+      </article>
+
+      <article class="gallery-card">
+        <h2>Ciudad y espacios</h2>
+        <picture>
+          <source media="(min-width: 1200px)" srcset="../assets/images/city-1920w.avif">
+          <source media="(min-width: 768px)" srcset="../assets/images/city-768w.avif">
+          <img src="../assets/images/city-480w.avif"
+               alt="Ciudad con edificios y calles para estudiar perspectiva urbana">
+        </picture>
+        <p>Referencia para practicar edificios, líneas y perspectiva.</p>
+      </article>
+    </section>
+
+    <section class="author-section" aria-labelledby="metadata-title">
+      <h2 id="metadata-title">Metadatos y accesibilidad</h2>
+      <p>
+        El texto alternativo está pensado para describir la información útil
+        de cada imagen. El JSON-LD describe la galería para las máquinas, pero
+        no sustituye al texto visible ni al atributo <code>alt</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>REF-ART · <a href="../index.html">Volver al inicio</a> · Práctica 3.2</p>
+  </footer>
+</body>
+</html>

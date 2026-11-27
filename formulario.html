@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulario de contacto y participación de RefArt para artistas.">
+  <meta property="og:title" content="RefArt · Formulario">
+  <meta property="og:description" content="Contacta con RefArt y comparte una sugerencia sobre referencias para artistas.">
+  <meta property="og:type" content="website">
+  <title>RefArt · Formulario de participación</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+  <div class="brand-strip">
+    <div class="site-name"><a href="index.html">RefArt</a></div>
+  </div>
+  <header class="top-header">
+    <div class="header-layout">
+      <nav class="top-navigation" aria-label="Menú principal">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#poses">Poses</a>
+        <a href="index.html#referencias">Anatomía</a>
+        <a href="index.html#paisajes">Paisajes</a>
+        <a href="index.html#autor">Quién soy</a>
+        <a href="index.html#mejorar">Mejorar</a>
+        <a href="index.html#practica">Reto diario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-panel" id="contenido-principal">
+    <section class="intro-section" aria-labelledby="formulario-title">
+      <p class="small-label">PRÁCTICA 4.1</p>
+      <h1 id="formulario-title">Formulario de participación</h1>
+      <p>
+        Envía una sugerencia sobre RefArt. Los campos marcados con
+        <span aria-hidden="true">*</span> son obligatorios.
+      </p>
+    </section>
+
+    <form class="reference-form" id="refart-form" method="get" action="">
+      <p class="required-note"><span aria-hidden="true">*</span> Campo obligatorio</p>
+
+      <fieldset>
+        <legend>Datos personales</legend>
+
+        <div class="form-field">
+          <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" required
+                 minlength="2" maxlength="50" autocomplete="name"
+                 aria-describedby="nombre-help nombre-error">
+          <small id="nombre-help">Escribe entre 2 y 50 caracteres.</small>
+          <span class="field-error" id="nombre-error" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" required
+                 autocomplete="email"
+                 aria-describedby="email-help email-error">
+          <small id="email-help">Ejemplo: artista@correo.com</small>
+          <span class="field-error" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="telefono">Teléfono <span aria-hidden="true">*</span></label>
+          <input type="tel" id="telefono" required
+                 pattern="^\+34 [0-9]{3} [0-9]{3} [0-9]{3}$"
+                 inputmode="tel" autocomplete="tel"
+                 aria-describedby="telefono-help telefono-error">
+          <small id="telefono-help">Formato: +34 666 777 888</small>
+          <span class="field-error" id="telefono-error" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="nacimiento">Fecha de nacimiento <span aria-hidden="true">*</span></label>
+          <input type="date" id="nacimiento" required
+                 max="2008-11-06"
+                 aria-describedby="nacimiento-help nacimiento-error">
+          <small id="nacimiento-help">Debes tener al menos 18 años.</small>
+          <span class="field-error" id="nacimiento-error" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="contrasena">Contraseña <span aria-hidden="true">*</span></label>
+          <input type="password" id="contrasena" required
+                 minlength="8" autocomplete="new-password"
+                 aria-describedby="contrasena-help contrasena-error">
+          <small id="contrasena-help">Utiliza como mínimo 8 caracteres.</small>
+          <span class="field-error" id="contrasena-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mensaje para RefArt</legend>
+
+        <div class="form-field">
+          <label for="tema">Tema <span aria-hidden="true">*</span></label>
+          <select id="tema" required aria-describedby="tema-error">
+            <option value="">Selecciona un tema</option>
+            <option value="sugerencia">Sugerencia para la página</option>
+            <option value="referencia">Proponer una referencia</option>
+            <option value="problema">Comunicar un problema</option>
+            <option value="opinion">Dar una opinión</option>
+          </select>
+          <span class="field-error" id="tema-error" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="mensaje">Mensaje <span aria-hidden="true">*</span></label>
+          <textarea id="mensaje" required minlength="10"
+                    maxlength="500" rows="6"
+                    aria-describedby="mensaje-help mensaje-error"></textarea>
+          <small id="mensaje-help">Escribe entre 10 y 500 caracteres.</small>
+          <span class="field-error" id="mensaje-error" role="alert"></span>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="aviso" required
+                 aria-describedby="aviso-error">
+          <label for="aviso">Acepto el aviso legal y el uso de mis datos para responder.</label>
+          <span class="field-error" id="aviso-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="form-button">Enviar formulario</button>
+        <button type="reset" class="form-button secondary-button">Limpiar</button>
+      </div>
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="server-note">
+        Esta versión funciona como demostración estática: no envía ni guarda
+        datos. Los campos no tienen atributo name para evitar que el navegador
+        incluya información personal en la URL de una petición GET. En una web
+        real, el servidor debe validar los datos antes de guardarlos o enviarlos.
+      </p>
+    </form>
+  </main>
+
+  <footer class="page-footer">
+    <p>REF-ART · <a href="index.html">Volver al inicio</a> · Práctica 4.1</p>
+  </footer>
+</body>
+</html>
